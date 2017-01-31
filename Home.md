@@ -7,7 +7,7 @@ Bundle of javascript tools for internationalisation (⚠️  **At this point, on
 
 # Part I: Mark text for translation
 
-The first part of internationalising applications is marking text for translation. It's usually done by wrapping strings into functions. React implementation uses several components: [`Trans`](Trans), `Plural` and `Select`.
+The first part of internationalising applications is marking text for translation. It's usually done by wrapping strings into functions. React implementation uses several components: [`Trans`](Trans), [`Plural`](Plural) and `Select`.
 
 ## Translation
 
@@ -40,7 +40,7 @@ There're two reasons why numeric indexes replace element types: first, translato
 
 ## Pluralization
 
-Plural forms are translated using `react-trans/Plural` component. It uses ICU plural categories, so it doesn't matter which language is used as a source one (for example, source language in gettext can only have two plural forms).
+Plural forms are translated using [`react-trans/Plural`](Plural) component. It uses ICU plural categories, so it doesn't matter which language is used as a source one (for example, source language in gettext can only have two plural forms).
 
 ```jsx
 const count = 42
