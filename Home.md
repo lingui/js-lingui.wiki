@@ -2,7 +2,7 @@ Bundle of javascript tools for internationalisation (⚠️  **At this point, on
 
 `js-lingui` consists of following packages:
 - `react-trans` - React component for translation, pluralization and various forms (gender form, polite form, etc).
-- `babel-plugin-transform-react-trans` - Transform components from `react-trans` to ICU messages and prepare for message extraction.
+- `babel-plugin-transform-react-trans` - Transform components from `react-trans` to [ICU messages](ICU-message-format) and prepare for message extraction.
 - `babel-plugin-extract-messages` - Extract messages from `react-trans` components into external file.
 
 # Part I: Mark text for translation
@@ -22,7 +22,7 @@ const name = "Fred"
 <Trans>See the <a href="/more">description</a> below.</Trans>
 ```
 
-All heavy lifting is managed by `babel-plugin-transform-react-trans` which takes elements above and generate ICU messages:
+All heavy lifting is managed by `babel-plugin-transform-react-trans` which takes elements above and generate [ICU messages](ICU-message-format):
 
 ```jsx
 <Trans>January</Trans>
