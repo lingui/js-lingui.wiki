@@ -7,11 +7,11 @@ Bundle of javascript tools for internationalisation (⚠️  **At this point, on
 
 # Part I: Mark text for translation
 
-The first part of internationalising applications is marking text for translation. It's usually done by wrapping strings into functions. React implementation uses several components: `Trans`, `Plural` and `Select`.
+The first part of internationalising applications is marking text for translation. It's usually done by wrapping strings into functions. React implementation uses several components: [`Trans`](Trans), `Plural` and `Select`.
 
 ## Translation
 
-The main component is `react-trans/Trans`, which is used for all translations. It's designed to be easy to use and supports variable substitution and also inline components:
+The main component is [`react-trans/Trans`](Trans), which is used for all translations. It's designed to be easy to use and supports variable substitution and also inline components:
 
 ```jsx
 <Trans>January</Trans>
