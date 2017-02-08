@@ -1,9 +1,10 @@
 Bundle of javascript tools for internationalisation (⚠️  **At this point, only React is supported**).
 
 `js-lingui` consists of following packages:
-- `react-trans` - React component for translation, pluralization and various forms (gender form, polite form, etc).
-- `babel-plugin-transform-react-trans` - Transform components from `react-trans` to [ICU messages](ICU-message-format) and prepare for message extraction.
-- `babel-plugin-extract-messages` - Extract messages from `react-trans` components into external file.
+- [`lingui-react`](https://github.com/lingui/js-lingui/tree/master/packages/lingui-react) - React components for translation, pluralization and various forms (gender form, polite form, etc).
+- [`babel-plugin-lingui-transform-react`](https://github.com/lingui/js-lingui/tree/master/packages/babel-plugin-lingui-transform-react) - Transform components from `lingui-react` to [ICU message format](ICU-message-format) and prepare for message extraction.
+- [`babel-plugin-lingui-extract-messages`](https://github.com/lingui/js-lingui/tree/master/packages/babel-plugin-lingui-extract-messages) - Extract messages from `lingui-react` components into external file.
+- [`lingui-cli`](https://github.com/lingui/js-lingui/tree/master/packages/lingui-cli) - CLI tool for working with message catalogues: extracting messages from source, merging with existing message catalogues and adding new locales.
 
 # Part I: Mark text for translation
 
@@ -11,7 +12,7 @@ The first part of internationalising applications is marking text for translatio
 
 ## Translation
 
-The main component is [`react-trans/Trans`](Trans), which is used for all translations. It's designed to be easy to use and supports variable substitution and also inline components:
+The main component is [`lingui-react/Trans`](Trans), which is used for all translations. It's designed to be easy to use and supports variable substitution and also inline components:
 
 ```jsx
 <Trans>January</Trans>
@@ -22,7 +23,7 @@ const name = "Fred"
 <Trans>See the <a href="/more">description</a> below.</Trans>
 ```
 
-All heavy lifting is managed by `babel-plugin-transform-react-trans` which takes elements above and generate [ICU messages](ICU-message-format):
+All heavy lifting is managed by `babel-plugin-lingui-transform-react` which takes elements above and generate [ICU message format](ICU-message-format):
 
 ```jsx
 <Trans>January</Trans>
@@ -40,7 +41,7 @@ There're two reasons why numeric indexes replace element types: first, translato
 
 ## Pluralization
 
-Plural forms are translated using [`react-trans/Plural`](Plural) component. It uses ICU plural categories, so it doesn't matter which language is used as a source one (for example, source language in gettext can only have two plural forms).
+Plural forms are translated using [`lingui-react/Plural`](Plural) component. It uses ICU plural categories, so it doesn't matter which language is used as a source one (for example, source language in gettext can only have two plural forms).
 
 ```jsx
 const count = 42
@@ -56,10 +57,11 @@ Depending on a language, following plural forms are recognised:
 - few
 - many
 - other
+- exact numbers (in ICU message format are represented by `={number}`, in Plural props by `_{number})
 
 ## Gender and polite form
 
-Some languages also use specific forms based on gender or politeness. Such phrases are translated using `react-trans/Select` component, which basically select the correct form based on variable:
+Some languages also use specific forms based on gender or politeness. Such phrases are translated using `lingui-react/Select` component, which basically select the correct form based on variable:
 
 ```jsx
 const gender = "male"
@@ -73,14 +75,16 @@ Gender and polite forms are advanced concepts of internationalisation but result
 
 Next step is extracting generated messages into a file which is sent to translation service or directly to translators.
 
-Babel plugin `babel-plugin-extract-messages` collects all messages and writes one JSON message catalogue per file.
+Babel plugin `babel-plugin-lingui-extract-messages` collects all messages and writes one JSON message catalogue per file.
+
+`lingui-cli` provides command `extract` which collects extracted messages and writes them into one message catalogue per language. It also merges translated messages from existing catalog.
 
 # Part III: Loading message catalogues
 
-The final step is load translated message catalogues into an application. Message catalogues are simple JSON files, so it depends on environment how these files are loaded (e.g: NodeJS, Webpack). However, once messages are loaded, it's necessary to wrap application to `react-trans/ProvideI18n` and provide `language` and `messages` props:
+The final step is load translated message catalogues into an application. Message catalogues are simple JSON files, so it depends on environment how these files are loaded (e.g: NodeJS, Webpack). However, once messages are loaded, it's necessary to wrap application to `lingui-react/ProvideI18n` and provide `language` and `messages` props:
 
 ```jsx
-const messages = loadJSON('./messages.json')
+const messages = loadJSON('./cs/messages.json')
 <ProvideI18n language="cs" messages={messages}>
    <App />
 </ProvideI18n>
