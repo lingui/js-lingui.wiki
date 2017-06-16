@@ -1,4 +1,4 @@
-Bundle of javascript tools for internationalisation (⚠️  **At this point, only React is supported**).
+Bundle of javascript tools for internationalisation (⚠️  **At this point, only React and Vanilla JS are supported**).
 
 `js-lingui` consists of following packages:
 - [`lingui-react`](https://github.com/lingui/js-lingui/tree/master/packages/lingui-react) - React components for translation, pluralization and various forms (gender form, polite form, etc).
