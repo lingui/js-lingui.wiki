@@ -1,5 +1,3 @@
-# Quickstart - React
-
 1. Install `babel-plugin-lingui-react` and `lingui-cli` as dev dependencies:
 
 ```shell
