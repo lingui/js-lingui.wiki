@@ -11,3 +11,16 @@ yarn add --dev babel-plugin-lingui-react lingui-cli
 yarn add --dev lingui-react
 # npm install --save-dev lingui-react
 ```
+
+3. Add `lingui-react` preset to babel config:
+
+```js
+// .babelrc
+{
+  "presets": [
+    "env",
+    "react",
+    "lingui-react"
+  ]
+}
+```
