@@ -1,12 +1,12 @@
-[Home](Home)
+[Home](https://github.com/lingui/js-lingui/wikiHome)
 
 # Tutorials
 
-[React](Quickstart-%E2%80%90-React)
+[React](https://github.com/lingui/js-lingui/wikiQuickstart-%E2%80%90-React)
 
 # How-to
 
-[Dynamic loading of languages with Webpack](HowTo:-Dynamic-loading-of-languages-with-Webpack) 
+[Dynamic loading of languages with Webpack](https://github.com/lingui/js-lingui/wikiHowTo:-Dynamic-loading-of-languages-with-Webpack) 
 
 ---
 
@@ -14,21 +14,21 @@
 
 ## General concepts
 
-[ICU message format](ICU-message-format)
+[ICU message format](https://github.com/lingui/js-lingui/wikiICU-message-format)
 
-## [lingui-react](Ref:-React)
+## [lingui-react](https://github.com/lingui/js-lingui/wikiRef:-React)
 
-[Trans](Ref:-React#trans)
+[Trans](https://github.com/lingui/js-lingui/wikiRef:-React#trans)
 
 **Categories:**
-[Plural](Ref:-React#plural) | [Select](Ref:-React#select) | [SelectOrdinal](Ref:-React#selectordinal)
+[Plural](https://github.com/lingui/js-lingui/wikiRef:-React#plural) | [Select](https://github.com/lingui/js-lingui/wikiRef:-React#select) | [SelectOrdinal](https://github.com/lingui/js-lingui/wikiRef:-React#selectordinal)
 
 **Formats**:
-[DateFormat](Ref:-React#dateformat) | [NumberFormat](Ref:-React#numberformat)
+[DateFormat](https://github.com/lingui/js-lingui/wikiRef:-React#dateformat) | [NumberFormat](https://github.com/lingui/js-lingui/wikiRef:-React#numberformat)
 
 **Providers and HOCs**:
-[I18nProvider](Ref:-React#i18nprovider) | [WithI18n](Ref:-React#withi18n)
+[I18nProvider](https://github.com/lingui/js-lingui/wikiRef:-React#i18nprovider) | [WithI18n](https://github.com/lingui/js-lingui/wikiRef:-React#withi18n)
 
 # Discussions
 
-[Comparison of i18n libraries](Comparison-of-i18n-libraries)
+[Comparison of i18n libraries](https://github.com/lingui/js-lingui/wikiComparison-of-i18n-libraries)
