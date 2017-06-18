@@ -2,7 +2,7 @@
 
 # Tutorials
 
-[React](https://github.com/lingui/js-lingui/wiki/Quickstart-%E2%80%90-React)
+[React](https://github.com/lingui/js-lingui/wiki/Tutorial:-React)
 
 # How-to
 
