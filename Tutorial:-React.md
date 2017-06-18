@@ -1,12 +1,38 @@
 `lingui-react` provides several components which represent ICU MessageFormat in 
 React. It's useful to understand this format, but certainly not required.
 
-Please make sure that you have `babel-preset-lingui-react` installed and added
-to your babel config.
-
 :bulb:  All components are exported from the top of `lingui-react` package.
 
-### 1. Setup I18nProvider
+# Setup Babel
+
+1. Install `babel-plugin-lingui-react`:
+
+```shell
+yarn add --dev babel-plugin-lingui-react
+# npm install --save-dev babel-plugin-lingui-react
+```
+
+2. Install `lingui-react` as runtime dependency:
+
+```shell
+yarn add --dev lingui-react
+# npm install --save-dev lingui-react
+```
+
+3. Add `lingui-react` preset to babel config:
+
+```js
+// .babelrc
+{
+  "presets": [
+    "env",
+    "react",
+    "lingui-react"
+  ]
+}
+```
+
+# Setup I18nProvider
 
 Translations are loaded from message catalogs for given language. The top 
 component which adds messages and language to React component tree is 
@@ -39,7 +65,7 @@ in main component (e.g. `App`) and read
 in several ways depending on bundler (e.g. webpack) and it's not covered in this
 tutorial.
 
-### 2. Wrap messages in i18n components
+# Wrap messages in i18n components
 
 The simplest i18n component is [Trans](https://github.com/lingui/js-lingui/wiki/Ref:-React#trans). 
 It's used for simple, singular 
@@ -98,7 +124,7 @@ const messages = [
 <Trans>The answer is {42}</Trans>
 ```
 
-#### :hammer_and_wrench: How the extracted messages are going to look like
+## :hammer_and_wrench: How the extracted messages are going to look like
 
 Extraction of messages into external message catalogs isn't covered in this
 tutorial because it's a responsibility of `lingui-cli` package. However, now it's
@@ -127,7 +153,7 @@ anonymous tags has several advantages:
 - Both built-in (e.g: `span`) and custom (e.g: `Link`) components are supported
 - Change of props doesn't require update of translations (e.g. when class name is changed)
 
-### 3. Translations of attributes
+# Translations of attributes
 
 Sometimes it's necessary to translate element attributes, like link `title` or
 `aria-label`. [Trans](https://github.com/lingui/js-lingui/wiki/Ref:-React#trans) is a React component, but in this case we need
@@ -154,12 +180,12 @@ as a first argument and return configured HOC.**
 `i18n.t` returns plain text. It's the same API which can be used outside React
 context and it's described in `lingui-i18n`
 
-### 4. Plurals, categories, and formats
+# Plurals, categories, and formats
 
 ICU MessageFormat is very powerful and extensible format. It supports plurals,
 categories and date/number formats.
 
-#### Plurals
+## Plurals
 
 [Plural](https://github.com/lingui/js-lingui/wiki/Ref:-React#plural) component selects the appropriate plural form based on given
 `value`. For example in English, there are only two plural forms: singular and
@@ -207,7 +233,7 @@ one message with all plural forms per language.
 :bulb: Plural forms for all languages are listed at CLDR page - 
 [Language Plural Rules](http://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html).
 
-#### Select
+## Select
 
 Some languages have different forms based on gender or level of politeness.
 Such cases are handled using [Select](https://github.com/lingui/js-lingui/wiki/Ref:-React#select) component, which works like
@@ -234,7 +260,7 @@ const Book = ({ gender }) => {
 There's no magic here. [Select](https://github.com/lingui/js-lingui/wiki/Ref:-React#select) uses the form based on `value`.
 `other` prop defines default form.
 
-#### DateFormat and NumberFormat
+## DateFormat and NumberFormat
 
 Localization isn't just about text, but also about different number and date
 formats. [NumberFormat](https://github.com/lingui/js-lingui/wiki/Ref:-React#numberformat) is used for formatting numbers 
@@ -261,7 +287,7 @@ const Invoice = ({ invoiceNumber, datePaid, amount }) => {
 }
 ```
 
-### 6. What's next
+# What's next
 
 Once the app is *internationalized*, it's ready to be *localized*. Localization
 process includes extracting messages into message catalog, translating message
