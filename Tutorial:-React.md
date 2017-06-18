@@ -60,10 +60,10 @@ it's not necessary to pass them in props manually.
 
 :bulb:  Active language can be managed for example in `redux` store. In that case,
 add [I18nProvider](https://github.com/lingui/js-lingui/wiki/Ref:-React#i18nprovider) 
-in main component (e.g. `App`) and read 
-`language` from `redux` store. Loading of messages dynamically can be achieved
-in several ways depending on bundler (e.g. webpack) and it's not covered in this
-tutorial.
+in main component (e.g. `App`) and read `language` from `redux` store. Loading 
+of messages dynamically can be achieved in several ways depending on bundler 
+(e.g. webpack) and it's not covered in this tutorial. See the
+[HowTo: Dynamic loading of languages in Webpack](https://github.com/lingui/js-lingui/wiki/HowTo:-Dynamic-loading-of-languages-with-Webpack)
 
 # Wrap messages in i18n components
 
@@ -299,3 +299,8 @@ message catalogs.
 Finally, after the message catalog is translated, it can be loaded back to the
 application. [I18nProvider](https://github.com/lingui/js-lingui/wiki/Ref:-React#i18nprovider) expects a dictionary of messages, 
 where the key is a message in source language and the value is a message in target language.
+
+Follow up links:
+
+- [Reference: React API](https://github.com/lingui/js-lingui/wiki/Ref:-React)
+- [How-to guide: Dynamic loading of languages with Webpack](https://github.com/lingui/js-lingui/wiki/HowTo:-Dynamic-loading-of-languages-with-Webpack) 
