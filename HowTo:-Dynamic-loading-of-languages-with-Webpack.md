@@ -1,3 +1,7 @@
+⏩ Jump to [Final Component](https://github.com/lingui/js-lingui/wiki/HowTo:-Dynamic-loading-of-languages-with-Webpack#final-component)
+
+---
+
 `I18nProvider` doesn't assume anything about your app and it's your responsibility to load messages based on active language. Here's an example of `I18nLoader` component which is connected to Redux store and loads message catalogs using [dynamic import in Webpack](https://webpack.js.org/guides/code-splitting-async/).
 
 ## Requirements
