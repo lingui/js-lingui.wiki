@@ -1,12 +1,12 @@
-[Home](https://github.com/lingui/js-lingui/wikiHome)
+[Home](https://github.com/lingui/js-lingui/wiki/Home)
 
 # Tutorials
 
-[React](https://github.com/lingui/js-lingui/wikiQuickstart-%E2%80%90-React)
+[React](https://github.com/lingui/js-lingui/wiki/Quickstart-%E2%80%90-React)
 
 # How-to
 
-[Dynamic loading of languages with Webpack](https://github.com/lingui/js-lingui/wikiHowTo:-Dynamic-loading-of-languages-with-Webpack) 
+[Dynamic loading of languages with Webpack](https://github.com/lingui/js-lingui/wiki/HowTo:-Dynamic-loading-of-languages-with-Webpack) 
 
 ---
 
@@ -14,21 +14,21 @@
 
 ## General concepts
 
-[ICU message format](https://github.com/lingui/js-lingui/wikiICU-message-format)
+[ICU message format](https://github.com/lingui/js-lingui/wiki/ICU-message-format)
 
-## [lingui-react](https://github.com/lingui/js-lingui/wikiRef:-React)
+## [lingui-react](https://github.com/lingui/js-lingui/wiki/Ref:-React)
 
-[Trans](https://github.com/lingui/js-lingui/wikiRef:-React#trans)
+[Trans](https://github.com/lingui/js-lingui/wiki/Ref:-React#trans)
 
 **Categories:**
-[Plural](https://github.com/lingui/js-lingui/wikiRef:-React#plural) | [Select](https://github.com/lingui/js-lingui/wikiRef:-React#select) | [SelectOrdinal](https://github.com/lingui/js-lingui/wikiRef:-React#selectordinal)
+[Plural](https://github.com/lingui/js-lingui/wiki/Ref:-React#plural) | [Select](https://github.com/lingui/js-lingui/wiki/Ref:-React#select) | [SelectOrdinal](https://github.com/lingui/js-lingui/wiki/Ref:-React#selectordinal)
 
 **Formats**:
-[DateFormat](https://github.com/lingui/js-lingui/wikiRef:-React#dateformat) | [NumberFormat](https://github.com/lingui/js-lingui/wikiRef:-React#numberformat)
+[DateFormat](https://github.com/lingui/js-lingui/wiki/Ref:-React#dateformat) | [NumberFormat](https://github.com/lingui/js-lingui/wiki/Ref:-React#numberformat)
 
 **Providers and HOCs**:
-[I18nProvider](https://github.com/lingui/js-lingui/wikiRef:-React#i18nprovider) | [WithI18n](https://github.com/lingui/js-lingui/wikiRef:-React#withi18n)
+[I18nProvider](https://github.com/lingui/js-lingui/wiki/Ref:-React#i18nprovider) | [WithI18n](https://github.com/lingui/js-lingui/wiki/Ref:-React#withi18n)
 
 # Discussions
 
-[Comparison of i18n libraries](https://github.com/lingui/js-lingui/wikiComparison-of-i18n-libraries)
+[Comparison of i18n libraries](https://github.com/lingui/js-lingui/wiki/Comparison-of-i18n-libraries)
