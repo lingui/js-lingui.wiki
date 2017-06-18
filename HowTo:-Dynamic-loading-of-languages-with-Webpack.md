@@ -137,7 +137,7 @@ export class I18nLoader extends React.Component {
     messages: {},
   }
 
-  loadLanguage = async (language:) => {
+  loadLanguage = async (language) => {
     const messages = await import(
       /* webpackMode: "lazy", webpackChunkName: "i18n-[index]" */
       `locale/data/${language}/messages.json`)
