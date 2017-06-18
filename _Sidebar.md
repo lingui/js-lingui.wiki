@@ -8,6 +8,8 @@
 
 [Dynamic loading of languages with Webpack](/HowTo:-Dynamic-loading-of-languages-with-Webpack) 
 
+---
+
 # References
 
 ## General concepts
@@ -23,6 +25,8 @@
 **Formats**: [DateFormat](/ref/lingui-react#dateformat) | [NumberFormat](/ref/lingui-react#numberformat)
 
 **Providers and HOCs**: [I18nProvider](/ref/lingui-react#i18nprovider) | [WithI18n](/ref/lingui-react#withi18n)
+
+---
 
 # Discussions
 
