@@ -16,18 +16,18 @@
 
 [ICU message format](ICU-message-format)
 
-## [lingui-react](ref/lingui-react)
+## [lingui-react](Ref:-lingui-react)
 
-[Trans](ref/lingui-react#trans)
+[Trans](Ref:-lingui-react#trans)
 
 **Categories:**
-[Plural](ref/lingui-react#plural) | [Select](ref/lingui-react#select) | [SelectOrdinal](ref/lingui-react#selectordinal)
+[Plural](Ref:-lingui-react#plural) | [Select](Ref:-lingui-react#select) | [SelectOrdinal](Ref:-lingui-react#selectordinal)
 
 **Formats**:
-[DateFormat](ref/lingui-react#dateformat) | [NumberFormat](ref/lingui-react#numberformat)
+[DateFormat](Ref:-lingui-react#dateformat) | [NumberFormat](Ref:-lingui-react#numberformat)
 
 **Providers and HOCs**:
-[I18nProvider](ref/lingui-react#i18nprovider) | [WithI18n](ref/lingui-react#withi18n)
+[I18nProvider](Ref:-lingui-react#i18nprovider) | [WithI18n](Ref:-lingui-react#withi18n)
 
 # Discussions
 
