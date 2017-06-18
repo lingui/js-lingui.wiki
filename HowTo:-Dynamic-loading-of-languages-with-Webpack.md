@@ -190,10 +190,10 @@ main.ab4626ef.js
 
 When page is loaded initially, only main bundle and bundle for the first language are loaded:
 
-[[/img/howto-dynamic-loading-1.png|Requests during the first render]]
+[[/img/howto-dynamic-loading-1.0.png|Requests during the first render]]
 
 after changing language in UI, the second language bundle is loaded:
 
-[[/img/howto-dynamic-loading-2.png|Requests during the second render]]
+[[/img/howto-dynamic-loading-2.0.png|Requests during the second render]]
 
 And that's it! 🎉 
