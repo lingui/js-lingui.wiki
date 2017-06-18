@@ -1,27 +1,29 @@
-### Tutorials
+[Home](/Home)
 
-[React](Quickstart-%E2%80%90-React)
+# Tutorials
 
-### How-to
+[React](/Quickstart-%E2%80%90-React)
 
-[Dynamic loading of languages with Webpack](HowTo:-Dynamic-loading-of-languages-with-Webpack)
+# How-to
 
-### References
+[Dynamic loading of languages with Webpack](/HowTo:-Dynamic-loading-of-languages-with-Webpack) 
 
-#### General concepts
+# References
 
-[ICU message format](ICU-message-format)
+## General concepts
 
-#### [lingui-react](ref/lingui-react)
+[ICU message format](/ICU-message-format)
 
-[Trans](ref/lingui-react#trans)
+## [lingui-react](/ref/lingui-react)
 
-**Categories:** | [Plural](ref/lingui-react#plural) | [Select](ref/lingui-react#select) | [SelectOrdinal](ref/lingui-react#selectordinal)
+[Trans](/ref/lingui-react#trans)
 
-**Formats**: [DateFormat](ref/lingui-react#dateformat) | [NumberFormat](ref/lingui-react#numberformat)
+**Categories:** | [Plural](/ref/lingui-react#plural) | [Select](/ref/lingui-react#select) | [SelectOrdinal](/ref/lingui-react#selectordinal)
 
-**Providers and HOCs**: [I18nProvider](ref/lingui-react#i18nprovider) | [WithI18n](ref/lingui-react#withi18n)
+**Formats**: [DateFormat](/ref/lingui-react#dateformat) | [NumberFormat](/ref/lingui-react#numberformat)
 
-### Discussions
+**Providers and HOCs**: [I18nProvider](/ref/lingui-react#i18nprovider) | [WithI18n](/ref/lingui-react#withi18n)
 
-[Comparison of i18n libraries](Comparison-of-i18n-libraries)
+# Discussions
+
+[Comparison of i18n libraries](/Comparison-of-i18n-libraries)
