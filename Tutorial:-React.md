@@ -5,11 +5,11 @@ React. It's useful to understand this format, but certainly not required.
 
 # Setup Babel
 
-1. Install `babel-plugin-lingui-react`:
+1. Install `babel-preset-lingui-react`:
 
 ```shell
-yarn add --dev babel-plugin-lingui-react
-# npm install --save-dev babel-plugin-lingui-react
+yarn add --dev babel-preset-lingui-react
+# npm install --save-dev babel-preset-lingui-react
 ```
 
 2. Install `lingui-react` as runtime dependency:
