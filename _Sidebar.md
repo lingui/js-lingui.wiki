@@ -1,16 +1,16 @@
 [Home](https://github.com/lingui/js-lingui/wiki/Home)
 
-# 🏆  Tutorials
+# 🏆   Tutorials
 
 [React](https://github.com/lingui/js-lingui/wiki/Tutorial:-React)
 
-# 🛠  How-To Guides
+# 🛠   How-To Guides
 
 [Dynamic loading of languages with Webpack](https://github.com/lingui/js-lingui/wiki/HowTo:-Dynamic-loading-of-languages-with-Webpack) 
 
 ---
 
-# 📖  References
+# 📖   References
 
 ## General concepts
 
@@ -29,6 +29,6 @@
 **Providers and HOCs**:
 [I18nProvider](https://github.com/lingui/js-lingui/wiki/Ref:-React#i18nprovider) | [WithI18n](https://github.com/lingui/js-lingui/wiki/Ref:-React#withi18n)
 
-# 💬  Discussions
+# 💬   Discussions
 
 [Comparison of i18n libraries](https://github.com/lingui/js-lingui/wiki/Comparison-of-i18n-libraries)
