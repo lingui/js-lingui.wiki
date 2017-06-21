@@ -7,6 +7,7 @@
 # 🛠   How-To Guides
 
 [Dynamic loading of languages with Webpack](https://github.com/lingui/js-lingui/wiki/HowTo:-Dynamic-loading-of-languages-with-Webpack)
+
 [Using components inside localized strings](https://github.com/lingui/js-lingui/wiki/HowTo:-Using-components-inside-localized-strings)
 
 ---
