@@ -12,9 +12,9 @@ Let's see how i18n libs translate the same component. This example is taken
 from [react-intl docs](https://github.com/yahoo/react-intl#example).
 
 The message bellow will render as: Hello **Arthur**, you have 42 unread messages.
-(for `name = "Arhut"` and `unreadCount = 42`).
+(for `name = "Arthur"` and `unreadCount = 42`).
 
-```js
+```jsx
 // Initial version without any i18n
 const PluralExample = ({ name, unreadCount }) => {
     return (
@@ -37,7 +37,7 @@ Using `lingui-react`, all we need to do is wrap whole string in
 format number using [NumberFormat](https://github.com/lingui/js-lingui/wiki/Ref:-React#numberformat)
 and add correct pluralization using [Plural](https://github.com/lingui/js-lingui/wiki/Ref:-React#plural):
 
-```js
+```jsx
 const PluralExample = ({ name, unreadCount }) => {
     return (
         <p>
@@ -62,8 +62,8 @@ Hello <0>{name}</0>, you have {unreadCount, number} {unreadCount, plural, one {m
 ```
 
 **Note 1**: Message ID is optional. `lingui-react` doesn't require to use IDs
- for messages as it can use message itself. It was added only to match examples
- from other libs.
+for messages as it can use message itself. It was added only to match examples
+from other libs.
  
 **Note 2**: The example above matches `react-intl` for far comparison. However,
 it would be more friendly for translatos if we used this message instead:
@@ -80,9 +80,8 @@ See the full [React tutorial](https://github.com/lingui/js-lingui/wiki/Tutorial:
 ## react-intl
 
 Using `react-intl` the situation is a bit more complicated as we need to write
-the message in ICU MessageFormat by ourself:
-
-```js
+the message in ICU MessageFormat by ourselves:
+```jsx
 const PluralExample = ({ name, unreadCount }) => {
     return (
         <p>
@@ -99,7 +98,7 @@ const PluralExample = ({ name, unreadCount }) => {
 }
 ```
 
-The only difference in message is missing `<0>` tag around `{name}` placeholder.
+The only difference in the message is missing `<0>` tag around `{name}` placeholder.
 It looks better and easier to keep tag outside message, but it works only in
 simple cases as explained below.
 
@@ -109,7 +108,7 @@ simple cases as explained below.
 
 `react-i18next` doesn't use ICU MessageFormat, but rather own format:
 
-```js
+```jsx
 const PluralExample = ({ name, unreadCount }) => {
   return (
     <div>
@@ -149,11 +148,11 @@ for more info.
 
 ## Writing messages
 
-`react-i18next` uses message IDs and the actuall message is stored in another
+`react-i18next` uses message IDs and the actual message is stored in another
 file. It makes it a bit difficult for developers to read source code when
 all texts are replaced with constants.
 
-On the other hand, `react-intl` supports `defaultMessage` prop so developer
+On the other hand, `react-intl` supports `defaultMessage` prop so developers
 are able to see the actual message (at least for default language). However,
 messages need to be written by hand. ICU MessageFormat might be very powerful
 and flexible, but it can also become pretty difficult to write.
@@ -162,6 +161,6 @@ and flexible, but it can also become pretty difficult to write.
 parts of MessageFormat syntax. [Plural](https://github.com/lingui/js-lingui/wiki/Ref:-React#plural)
 component represents `{var, plural, ...forms}`,
 [NumberFormat](https://github.com/lingui/js-lingui/wiki/Ref:-React#numberformat)
-represents `{var, number}` and so on. Developer doesn't need
+represents `{var, number}` and so on. A developer doesn't need
 to know ICU MessageFormat to use `lingui-react`, although it's useful to have
 a knowledge of it.
