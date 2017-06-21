@@ -11,7 +11,10 @@ Name | Licence | JS | React
 Let's see how i18n libs translate the same component. This example is taken 
 from [react-intl docs](https://github.com/yahoo/react-intl#example).
 
-The message bellow will render as: Hello **Arthur**, you have 42 unread messages.
+The message bellow will render as:
+
+Hello **Arthur**, you have 42 unread messages.
+
 (for `name = "Arthur"` and `unreadCount = 42`).
 
 ```jsx
