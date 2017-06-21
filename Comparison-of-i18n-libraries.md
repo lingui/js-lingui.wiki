@@ -1,46 +1,167 @@
-🛠 **This page is a working draft**
-
 # Basic overview
 
 Name | Licence | JS | React
 --- | --- | --- | ---
 **js-lingui** | MIT | ✅ | ✅ |
-[react-i18next](https://github.com/i18next/react-i18next) | MIT | ✅ [1] | ✅ |
+[react-i18next](https://github.com/i18next/react-i18next) | MIT | ✅  | ✅ |
 [react-intl](https://github.com/yahoo/react-intl) | BSD-3-Clause | ❌ | ✅ |
-[polygot.js](https://github.com/airbnb/polyglot.js) | ✅ | ⚠️ [2] |
 
-## Javascript
+# Common example
 
-Javascript API (or Vanilla JS) can be used both in browser and node.js. Doesn't require any JS framework (jQuery, Angular, React, ...) to run.
+Let's see how i18n libs translate the same component. This example is taken 
+from [react-intl docs](https://github.com/yahoo/react-intl#example).
 
-It's useful if library support Vanilla JS, because it can serve as a base for framework-specific bindings (e.g lingui-react uses lingui-i18n under the hood)
-
-## React
-
-Every JS function can be used inside React Components, so if library supports Vanilla JS it can be also used along with React (this is the case of polygot.js).
-
-React Components can optimize rendering of translated strings and re-render when necessary.
-
-Take a look at following examples:
+The message bellow will render as: Hello **Arthur**, you have 42 unread messages.
+(for `name = "Arhut"` and `unreadCount = 42`).
 
 ```js
-// example with Vanilla JS translation function
-const Page = ({ count }) => (
-  <div>
-    {t('{count, plural, one {# book} other {# books}}', { count })}
-  </div>
-)
-
-// example with lingui-react
-const PageOptimized = ({ count }) => (
-  <div>
-    <Plural value={count} one="# book" other="# books" />
-  </div>
-)
+// Initial version without any i18n
+const PluralExample = ({ name, unreadCount }) => {
+    return (
+        <p>
+          Hello <strong>{name}</strong>, 
+          you have {unreadCount} {
+            unreadCount === 1
+            ? 'message'
+            : 'messages'
+          }
+        </p>
+    );
+}
 ```
 
-The message being translated is in both cases `{count, plural, one {# book} other {# books}}`.
+## js-lingui
 
-Both components will re-render on every change of `count` variable. However, only `PageOptimized` will re-render also on change of language or translation. `Plural` component contains another logic which watches for changes in active language or message catalog.
+Using `lingui-react`, all we need to do is wrap whole string in
+[Trans](https://github.com/lingui/js-lingui/wiki/Ref:-React#trans) component,
+format number using [NumberFormat](https://github.com/lingui/js-lingui/wiki/Ref:-React#numberformat)
+and add correct pluralization using [Plural](https://github.com/lingui/js-lingui/wiki/Ref:-React#plural):
 
-Also, `Page` has to parse and interpolate string on every render. `PageOptimized` will parse message only once and interpolate on every render. Using compiled message catalog it won't even need to parse and interpolate during runtime - it'll return translated message with single method call in constant time.
+```js
+const PluralExample = ({ name, unreadCount }) => {
+    return (
+        <p>
+          <Trans id="welcome">
+              Hello <strong>{name}</strong>,
+              you have <NumberFormat value={unreadCount} /> <Plural 
+                count={unreadCount} 
+                one="message"
+                other="messages"
+              />
+          </Trans>
+        </p>
+    );
+}
+```
+
+Everything inside [Trans](https://github.com/lingui/js-lingui/wiki/Ref:-React#trans) 
+component is converted to ICU MessageFormat:
+
+```
+Hello <0>{name}</0>, you have {unreadCount, number} {unreadCount, plural, one {message} other {messages}}
+```
+
+**Note 1**: Message ID is optional. `lingui-react` doesn't require to use IDs
+ for messages as it can use message itself. It was added only to match examples
+ from other libs.
+ 
+**Note 2**: The example above matches `react-intl` for far comparison. However,
+it would be more friendly for translatos if we used this message instead:
+
+```
+{unreadCount, plural,
+ one {Hello <0>{name}</0>, you have {unreadCount, number} message}
+ one {Hello <0>{name}</0>, you have {unreadCount, number} messages}
+}
+```
+
+See the full [React tutorial](https://github.com/lingui/js-lingui/wiki/Tutorial:-React) for more examples.
+
+## react-intl
+
+Using `react-intl` the situation is a bit more complicated as we need to write
+the message in ICU MessageFormat by ourself:
+
+```js
+const PluralExample = ({ name, unreadCount }) => {
+    return (
+        <p>
+            <FormattedMessage
+                id="welcome"
+                defaultMessage={`Hello {name}, you have {unreadCount, number} {unreadCount, plural,
+                  one {message}
+                  other {messages}
+                }`}
+                values={{name: <strong>{name}</strong>, unreadCount}}
+            />
+        </p>
+    );
+}
+```
+
+The only difference in message is missing `<0>` tag around `{name}` placeholder.
+It looks better and easier to keep tag outside message, but it works only in
+simple cases as explained below.
+
+## react-i18next
+
+**WIP**: Missing part is how to use plurals with interpolated components.
+
+`react-i18next` doesn't use ICU MessageFormat, but rather own format:
+
+```js
+const PluralExample = ({ name, unreadCount }) => {
+  return (
+    <div>
+      <Interpolate i18nKey="ns:welcome" unreadCount={unreadCount} name={<strong>{name}</strong>} />
+    </div>
+  )
+}
+```
+
+Since `react-i18next` uses own format, plurals are defined in separate messages:
+
+`Hello {{name}} you have {{unreadCount}} message`
+
+and
+
+`Hello {{name}} you have {{unreadCount}} messages`.
+
+# Advantages of Lingui
+
+Let's diverge from the example and see what `js-lingui` offers over other libs.
+
+## HTML/Components inside messages
+
+Both `react-intl` and `react-i18next` have basic support for html and React
+components inside messages. However, both libs suffer from the same flaw
+([react-i18next](https://stackoverflow.com/questions/43587838/react-i18next-interpolation-of-link-in-html-tag-in-the-middle-of-the-text), 
+[react-intl](https://github.com/yahoo/react-intl/issues/513)). They can't 
+translate text inside interpolated component in one message.
+
+Given the basic example: ```<p>Read <Link to="/docs">more</Link>.</p>```, both
+libs would create two messages: `Read {link}.` and `more`. This is really
+painful for translators and it can lead to many errors.
+
+`js-lingui` has full support for any component inside message. See the
+[HowTo: Using components inside localized strings](https://github.com/lingui/js-lingui/wiki/HowTo:-Using-components-inside-localized-strings)
+for more info.
+
+## Writing messages
+
+`react-i18next` uses message IDs and the actuall message is stored in another
+file. It makes it a bit difficult for developers to read source code when
+all texts are replaced with constants.
+
+On the other hand, `react-intl` supports `defaultMessage` prop so developer
+are able to see the actual message (at least for default language). However,
+messages need to be written by hand. ICU MessageFormat might be very powerful
+and flexible, but it can also become pretty difficult to write.
+
+`lingui-react` solves this problem by using i18n components, which represent
+parts of MessageFormat syntax. [Plural](https://github.com/lingui/js-lingui/wiki/Ref:-React#plural)
+component represents `{var, plural, ...forms}`,
+[NumberFormat](https://github.com/lingui/js-lingui/wiki/Ref:-React#numberformat)
+represents `{var, number}` and so on. Developer doesn't need
+to know ICU MessageFormat to use `lingui-react`, although it's useful to have
+a knowledge of it.
