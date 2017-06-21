@@ -137,8 +137,8 @@ Let's diverge from the example and see what `js-lingui` offers over other libs.
 
 Both `react-intl` and `react-i18next` have basic support for html and React
 components inside messages. However, both libs suffer from the same flaw
-([react-i18next](https://stackoverflow.com/questions/43587838/react-i18next-interpolation-of-link-in-html-tag-in-the-middle-of-the-text), 
-[react-intl](https://github.com/yahoo/react-intl/issues/513)). They can't 
+([Question on SO - react-i18next](https://stackoverflow.com/questions/43587838/react-i18next-interpolation-of-link-in-html-tag-in-the-middle-of-the-text), 
+[GitHub issue - react-intl](https://github.com/yahoo/react-intl/issues/513)). They can't 
 translate text inside interpolated component in one message.
 
 Given the basic example: ```<p>Read <Link to="/docs">more</Link>.</p>```, both
