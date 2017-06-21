@@ -145,7 +145,7 @@ Given the basic example: ```<p>Read <Link to="/docs">more</Link>.</p>```, both
 libs would create two messages: `Read {link}.` and `more`. This is really
 painful for translators and it can lead to many errors.
 
-`js-lingui` has full support for any component inside message. See the
+`lingui-react` has full support for any component inside message. See the
 [HowTo: Using components inside localized strings](https://github.com/lingui/js-lingui/wiki/HowTo:-Using-components-inside-localized-strings)
 for more info.
 
