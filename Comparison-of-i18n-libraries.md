@@ -1,3 +1,5 @@
+⚠️  **This page is working draft, not finished comparison. If you're an author of i18n library and would like to help, feel free to open an issue.** 🙏 
+
 # Basic overview
 
 Name | Licence | JS | React
